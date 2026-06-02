@@ -359,3 +359,87 @@ export interface TimetableInfo {
   isActive: boolean;
   slots: TimetableSlot[];
 }
+
+export interface Message {
+  id: string;
+  schoolId: string;
+  senderId: string;
+  recipientId: string;
+  subject: string | null;
+  body: string | null;
+  isRead: boolean;
+  sentAt: string;
+}
+
+export interface Announcement {
+  id: string;
+  schoolId: string;
+  title: string;
+  content: string | null;
+  targetAudience: string | null;
+  priority: string;
+  createdBy: string | null;
+  publishDate: string | null;
+  expiryDate: string | null;
+  isActive: boolean;
+}
+
+export interface DisciplineCase {
+  id: string;
+  schoolId: string;
+  studentId: string;
+  reportedBy: string | null;
+  incidentDate: string | null;
+  category: string | null;
+  description: string | null;
+  severity: string | null;
+  actionTaken: string | null;
+  status: string;
+  resolvedDate: string | null;
+  parentNotified: boolean;
+}
+
+export interface DormitoryInfo {
+  id: string;
+  schoolId: string;
+  name: string;
+  gender: string | null;
+  capacity: number | null;
+  wardenId: string | null;
+  floorCount: number | null;
+  rooms: Room[];
+}
+
+export interface Room {
+  id: string;
+  dormitoryId: string;
+  roomNumber: string;
+  capacity: number | null;
+  currentOccupancy: number;
+  floor: number | null;
+}
+
+export interface BedAllocation {
+  id: string;
+  roomId: string;
+  studentId: string;
+  bedNumber: string | null;
+  allocatedDate: string | null;
+  vacatedDate: string | null;
+  status: string;
+}
+
+export interface OccupancyStats {
+  totalCapacity: number;
+  totalOccupied: number;
+  occupancyPercentage: number;
+  byDormitory: DormitoryOccupancyStat[];
+}
+
+export interface DormitoryOccupancyStat {
+  dormitoryId: string;
+  dormitoryName: string;
+  totalCapacity: number;
+  totalOccupied: number;
+  occupancyPercentage: number;
+}
