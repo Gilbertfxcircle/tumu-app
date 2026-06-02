@@ -10,7 +10,7 @@ from app.config import settings
 from app.database import init_db
 from app.middleware.audit import AuditMiddleware
 from app.middleware.security import SecurityMiddleware
-from app.routes import auth, installation, students, staff, attendance, schools, backup, dashboard
+from app.routes import auth, installation, students, staff, attendance, schools, backup, dashboard, finance
 
 logger = logging.getLogger(__name__)
 
@@ -72,6 +72,7 @@ app.include_router(attendance.router, prefix=API_PREFIX)
 app.include_router(schools.router, prefix=API_PREFIX)
 app.include_router(backup.router, prefix=API_PREFIX)
 app.include_router(dashboard.router, prefix=API_PREFIX)
+app.include_router(finance.router, prefix=API_PREFIX)
 
 
 @app.get("/")

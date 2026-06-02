@@ -168,3 +168,52 @@ export interface NavigationCategory {
   label: string;
   items: NavigationItem[];
 }
+
+export interface FeeStructure {
+  id: string;
+  schoolId: string;
+  classId: string;
+  term: string;
+  year: number;
+  amount: number;
+  description: string;
+  feeType: string;
+}
+
+export interface Payment {
+  id: string;
+  schoolId: string;
+  studentId: string;
+  feeStructureId: string;
+  amount: number;
+  paymentMethod: string;
+  transactionRef: string;
+  paymentDate: string;
+  receivedBy: string;
+  status: string;
+}
+
+export interface Expense {
+  id: string;
+  schoolId: string;
+  category: string;
+  description: string;
+  amount: number;
+  date: string;
+  approvedBy: string;
+  receiptUrl: string;
+  status: string;
+}
+
+export interface Invoice {
+  id: string;
+  schoolId: string;
+  studentId: string;
+  term: string;
+  year: number;
+  totalAmount: number;
+  paidAmount: number;
+  balance: number;
+  dueDate: string;
+  status: string;
+}
