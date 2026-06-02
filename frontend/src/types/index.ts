@@ -217,3 +217,55 @@ export interface Invoice {
   dueDate: string;
   status: string;
 }
+
+export interface Examination {
+  id: string;
+  schoolId: string;
+  name: string;
+  examType: string;
+  term: string;
+  year: number;
+  startDate: string;
+  endDate: string;
+  status: string;
+}
+
+export interface ExamResult {
+  id: string;
+  examId: string;
+  studentId: string;
+  subjectId: string;
+  marks: number;
+  grade: string;
+  remarks: string;
+  gradedBy: string;
+}
+
+export interface ReportCard {
+  id: string;
+  schoolId: string;
+  studentId: string;
+  term: string;
+  year: number;
+  classId: string;
+  totalMarks: number;
+  average: number;
+  rank: number;
+  teacherRemarks: string;
+  headRemarks: string;
+  generatedAt: string;
+}
+
+export interface RankingEntry {
+  studentId: string;
+  studentName: string;
+  totalMarks: number;
+  average: number;
+  rank: number;
+}
+
+export interface RankingResponse {
+  examId: string;
+  classId: string;
+  rankings: RankingEntry[];
+}
