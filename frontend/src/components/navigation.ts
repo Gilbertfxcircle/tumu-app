@@ -122,6 +122,20 @@ export const NAVIGATION_ITEMS: NavigationCategory[] = [
         icon: 'EventBusy',
         permission: PERMISSIONS.STAFF_VIEW,
       },
+      {
+        id: 'hr-leave',
+        label: 'HR Leave',
+        path: '/hr/leave',
+        icon: 'EventBusy',
+        permission: PERMISSIONS.HR_VIEW,
+      },
+      {
+        id: 'hr-appraisals',
+        label: 'Appraisals',
+        path: '/hr/appraisals',
+        icon: 'Star',
+        permission: PERMISSIONS.HR_VIEW,
+      },
     ],
   },
   {
@@ -212,6 +226,66 @@ export const NAVIGATION_ITEMS: NavigationCategory[] = [
         path: '/communication',
         icon: 'Campaign',
         permission: PERMISSIONS.COMMUNICATION_VIEW,
+      },
+    ],
+  },
+  {
+    id: 'payroll',
+    label: 'Payroll',
+    items: [
+      {
+        id: 'salary-structures',
+        label: 'Salary Structures',
+        path: '/payroll/salary',
+        icon: 'AccountBalance',
+        permission: PERMISSIONS.PAYROLL_VIEW,
+      },
+      {
+        id: 'payroll-runs',
+        label: 'Payroll Runs',
+        path: '/payroll/runs',
+        icon: 'PlayCircle',
+        permission: PERMISSIONS.PAYROLL_VIEW,
+      },
+    ],
+  },
+  {
+    id: 'inventory',
+    label: 'Inventory',
+    items: [
+      {
+        id: 'inventory-stock',
+        label: 'Stock',
+        path: '/inventory',
+        icon: 'Inventory',
+        permission: PERMISSIONS.INVENTORY_VIEW,
+      },
+      {
+        id: 'inventory-suppliers',
+        label: 'Suppliers',
+        path: '/inventory/suppliers',
+        icon: 'LocalShipping',
+        permission: PERMISSIONS.INVENTORY_VIEW,
+      },
+      {
+        id: 'inventory-procurement',
+        label: 'Procurement',
+        path: '/inventory/procurement',
+        icon: 'ShoppingCart',
+        permission: PERMISSIONS.INVENTORY_VIEW,
+      },
+    ],
+  },
+  {
+    id: 'parent-portal',
+    label: 'Parent Portal',
+    items: [
+      {
+        id: 'my-children',
+        label: 'My Children',
+        path: '/parent',
+        icon: 'FamilyRestroom',
+        permission: PERMISSIONS.PARENT_VIEW,
       },
     ],
   },

@@ -565,3 +565,69 @@ export interface Visitor {
   badgeNumber: string | null;
   approvedBy: string | null;
 }
+
+export interface LeaveRequest {
+  id: string;
+  schoolId: string;
+  staffId: string;
+  leaveType: string;
+  startDate: string;
+  endDate: string;
+  reason: string | null;
+  status: string;
+  approvedBy: string | null;
+  createdAt: string;
+}
+
+export interface StaffAppraisal {
+  id: string;
+  schoolId: string;
+  staffId: string;
+  period: string | null;
+  score: number | null;
+  reviewerId: string | null;
+  comments: string | null;
+  status: string;
+  createdAt: string;
+}
+
+export interface SalaryStructure {
+  id: string;
+  schoolId: string;
+  staffId: string;
+  basicSalary: number;
+  allowances: Record<string, number> | null;
+  deductions: Record<string, number> | null;
+  netSalary: number;
+}
+
+export interface PayrollRun {
+  id: string;
+  schoolId: string;
+  month: number;
+  year: number;
+  status: string;
+  totalAmount: number | null;
+  processedBy: string | null;
+  processedAt: string | null;
+}
+
+export interface Payslip {
+  id: string;
+  payrollRunId: string;
+  staffId: string;
+  basicSalary: number;
+  allowances: Record<string, number> | null;
+  deductions: Record<string, number> | null;
+  netSalary: number;
+  status: string;
+}
+
+export interface ChildSummary {
+  studentId: string;
+  firstName: string;
+  lastName: string;
+  admissionNumber: string;
+  className: string | null;
+  status: string;
+}

@@ -83,6 +83,21 @@ export const PERMISSIONS = {
   COMMUNICATION_VIEW: 'communication.view',
   COMMUNICATION_MANAGE: 'communication.manage',
 
+  // HR
+  HR_VIEW: 'hr.view',
+  HR_MANAGE: 'hr.manage',
+
+  // Payroll
+  PAYROLL_VIEW: 'payroll.view',
+  PAYROLL_MANAGE: 'payroll.manage',
+
+  // Inventory
+  INVENTORY_VIEW: 'inventory.view',
+  INVENTORY_MANAGE: 'inventory.manage',
+
+  // Parent Portal
+  PARENT_VIEW: 'parent.view',
+
   // Administration
   USERS_VIEW: 'users.view',
   USERS_MANAGE: 'users.manage',

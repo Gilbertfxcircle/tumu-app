@@ -10,7 +10,7 @@ from app.config import settings
 from app.database import init_db
 from app.middleware.audit import AuditMiddleware
 from app.middleware.security import SecurityMiddleware
-from app.routes import auth, installation, students, staff, attendance, schools, backup, dashboard, finance, examination, library, academic, timetable, communication, discipline, dormitory, transport, clinic, inventory, visitors
+from app.routes import auth, installation, students, staff, attendance, schools, backup, dashboard, finance, examination, library, academic, timetable, communication, discipline, dormitory, transport, clinic, inventory, visitors, hr, payroll, parent_portal
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +85,9 @@ app.include_router(transport.router, prefix=API_PREFIX)
 app.include_router(clinic.router, prefix=API_PREFIX)
 app.include_router(inventory.router, prefix=API_PREFIX)
 app.include_router(visitors.router, prefix=API_PREFIX)
+app.include_router(hr.router, prefix=API_PREFIX)
+app.include_router(payroll.router, prefix=API_PREFIX)
+app.include_router(parent_portal.router, prefix=API_PREFIX)
 
 
 @app.get("/")
