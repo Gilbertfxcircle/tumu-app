@@ -303,3 +303,59 @@ export interface LibraryStats {
   borrowedCount: number;
   overdueCount: number;
 }
+
+export interface Stream {
+  id: string;
+  classId: string;
+  name: string;
+}
+
+export interface ClassInfo {
+  id: string;
+  schoolId: string;
+  name: string;
+  level: number | null;
+  capacity: number | null;
+  classTeacherId: string | null;
+  streams: Stream[];
+}
+
+export interface Subject {
+  id: string;
+  schoolId: string;
+  name: string;
+  code: string | null;
+  department: string | null;
+  isElective: boolean;
+}
+
+export interface Curriculum {
+  id: string;
+  schoolId: string;
+  subjectId: string;
+  classId: string;
+  term: string | null;
+  year: number | null;
+  syllabusUrl: string | null;
+}
+
+export interface TimetableSlot {
+  id: string;
+  timetableId: string;
+  dayOfWeek: number;
+  startTime: string | null;
+  endTime: string | null;
+  subjectId: string | null;
+  teacherId: string | null;
+  room: string | null;
+}
+
+export interface TimetableInfo {
+  id: string;
+  schoolId: string;
+  classId: string;
+  term: string | null;
+  year: number | null;
+  isActive: boolean;
+  slots: TimetableSlot[];
+}
