@@ -67,7 +67,7 @@ const ExamListPage: React.FC = () => {
         exam_type: typeFilter || undefined,
         status: statusFilter || undefined,
       });
-      setExams(response.data);
+      setExams(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

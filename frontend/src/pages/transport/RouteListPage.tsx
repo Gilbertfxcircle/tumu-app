@@ -32,7 +32,7 @@ const RouteListPage: React.FC = () => {
         page,
         page_size: limit,
       });
-      setRoutes(response.data);
+      setRoutes(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

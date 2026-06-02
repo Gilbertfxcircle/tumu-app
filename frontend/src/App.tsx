@@ -210,6 +210,7 @@ const App: React.FC = () => {
 
             {/* Dormitory */}
             <Route path="/dormitory" element={<Suspense fallback={<LazyFallback />}><DormitoryListPage /></Suspense>} />
+            <Route path="/dormitory/new" element={<Suspense fallback={<LazyFallback />}><DormitoryDetailPage /></Suspense>} />
             <Route path="/dormitory/:id" element={<Suspense fallback={<LazyFallback />}><DormitoryDetailPage /></Suspense>} />
             <Route path="/dormitory/rooms/:id/allocate" element={<Suspense fallback={<LazyFallback />}><RoomAllocationPage /></Suspense>} />
 

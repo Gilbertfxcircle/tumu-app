@@ -34,12 +34,12 @@ const PaymentListPage: React.FC = () => {
     try {
       const response = await financeService.getPayments({
         page,
-        limit,
+        page_size: limit,
         student_id: studentFilter || undefined,
         status: statusFilter || undefined,
         payment_method: methodFilter || undefined,
       });
-      setPayments(response.data);
+      setPayments(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently
@@ -79,7 +79,7 @@ const PaymentListPage: React.FC = () => {
       header: 'Actions',
       render: (row) => (
         <Box>
-          <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/finance/payments/${row.id}`); }}>
+          <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/payments/${row.id}`); }}>
             <VisibilityIcon fontSize="small" />
           </IconButton>
         </Box>
@@ -92,12 +92,12 @@ const PaymentListPage: React.FC = () => {
       <PageHeader
         title="Payments"
         subtitle={`${total} payments recorded`}
-        breadcrumbs={[{ label: 'Dashboard', path: '/' }, { label: 'Finance', path: '/finance' }, { label: 'Payments' }]}
+        breadcrumbs={[{ label: 'Dashboard', path: '/' }, { label: 'Finance', path: '/fees' }, { label: 'Payments' }]}
         actions={
           <Button
             variant="contained"
             startIcon={<AddIcon />}
-            onClick={() => navigate('/finance/payments/new')}
+            onClick={() => navigate('/payments/new')}
           >
             Record Payment
           </Button>
@@ -143,7 +143,7 @@ const PaymentListPage: React.FC = () => {
         pagination={{ page, limit, total }}
         onPageChange={setPage}
         onRowsPerPageChange={(newLimit) => { setLimit(newLimit); setPage(1); }}
-        onRowClick={(row) => navigate(`/finance/payments/${row.id}`)}
+        onRowClick={(row) => navigate(`/payments/${row.id}`)}
       />
     </Box>
   );

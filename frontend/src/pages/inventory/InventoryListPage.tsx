@@ -47,7 +47,7 @@ const InventoryListPage: React.FC = () => {
         category: category || undefined,
         low_stock: lowStockOnly || undefined,
       });
-      setItems(response.data);
+      setItems(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

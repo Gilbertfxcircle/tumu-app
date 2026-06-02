@@ -55,7 +55,7 @@ const BookListPage: React.FC = () => {
         search: search || undefined,
         category: categoryFilter || undefined,
       });
-      setBooks(response.data);
+      setBooks(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

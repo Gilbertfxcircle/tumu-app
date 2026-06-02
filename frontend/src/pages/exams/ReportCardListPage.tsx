@@ -43,7 +43,7 @@ const ReportCardListPage: React.FC = () => {
         term: termFilter || undefined,
         year: yearFilter ? parseInt(yearFilter) : undefined,
       });
-      setReportCards(response.data);
+      setReportCards(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

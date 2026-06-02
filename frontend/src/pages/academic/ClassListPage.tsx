@@ -36,7 +36,7 @@ const ClassListPage: React.FC = () => {
         page_size: limit,
         search: search || undefined,
       });
-      setClasses(response.data);
+      setClasses(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

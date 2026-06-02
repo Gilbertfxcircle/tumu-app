@@ -42,7 +42,7 @@ const ClinicVisitListPage: React.FC = () => {
         date_from: dateFrom || undefined,
         date_to: dateTo || undefined,
       });
-      setVisits(response.data);
+      setVisits(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

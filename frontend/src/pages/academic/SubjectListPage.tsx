@@ -42,7 +42,7 @@ const SubjectListPage: React.FC = () => {
         search: search || undefined,
         department: departmentFilter || undefined,
       });
-      setSubjects(response.data);
+      setSubjects(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

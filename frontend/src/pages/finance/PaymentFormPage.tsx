@@ -49,7 +49,7 @@ const PaymentFormPage: React.FC = () => {
       };
 
       await financeService.createPayment(payload);
-      navigate('/finance/payments');
+      navigate('/payments');
     } catch {
       // Handle error
     } finally {
@@ -64,8 +64,8 @@ const PaymentFormPage: React.FC = () => {
         subtitle="Record a new student payment"
         breadcrumbs={[
           { label: 'Dashboard', path: '/' },
-          { label: 'Finance', path: '/finance' },
-          { label: 'Payments', path: '/finance/payments' },
+          { label: 'Finance', path: '/fees' },
+          { label: 'Payments', path: '/payments' },
           { label: 'New' },
         ]}
       />
@@ -136,7 +136,7 @@ const PaymentFormPage: React.FC = () => {
             </Grid>
             <Grid item xs={12}>
               <Box display="flex" gap={2} justifyContent="flex-end">
-                <Button variant="outlined" onClick={() => navigate('/finance/payments')}>
+                <Button variant="outlined" onClick={() => navigate('/payments')}>
                   Cancel
                 </Button>
                 <Button

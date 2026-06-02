@@ -42,7 +42,7 @@ const VehicleListPage: React.FC = () => {
         search: search || undefined,
         status: statusFilter || undefined,
       });
-      setVehicles(response.data);
+      setVehicles(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

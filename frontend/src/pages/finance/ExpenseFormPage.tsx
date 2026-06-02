@@ -75,7 +75,7 @@ const ExpenseFormPage: React.FC = () => {
       } else {
         await financeService.createExpense(payload);
       }
-      navigate('/finance/expenses');
+      navigate('/expenses');
     } catch {
       // Handle error
     } finally {
@@ -90,8 +90,8 @@ const ExpenseFormPage: React.FC = () => {
         subtitle={isEdit ? 'Update expense details' : 'Record a new expense'}
         breadcrumbs={[
           { label: 'Dashboard', path: '/' },
-          { label: 'Finance', path: '/finance' },
-          { label: 'Expenses', path: '/finance/expenses' },
+          { label: 'Finance', path: '/fees' },
+          { label: 'Expenses', path: '/expenses' },
           { label: isEdit ? 'Edit' : 'New' },
         ]}
       />
@@ -158,7 +158,7 @@ const ExpenseFormPage: React.FC = () => {
             </Grid>
             <Grid item xs={12}>
               <Box display="flex" gap={2} justifyContent="flex-end">
-                <Button variant="outlined" onClick={() => navigate('/finance/expenses')}>
+                <Button variant="outlined" onClick={() => navigate('/expenses')}>
                   Cancel
                 </Button>
                 <Button

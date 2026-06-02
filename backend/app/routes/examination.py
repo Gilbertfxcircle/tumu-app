@@ -332,17 +332,25 @@ async def get_exam_rankings(
     result = await db.execute(query)
     rows = result.all()
 
+    if not rows:
+        return RankingResponse(exam_id=exam_id, class_id=class_id, rankings=[])
+
+    # Batch fetch all students in a single query
+    student_ids = [row.student_id for row in rows]
+    student_query = select(Student).where(Student.id.in_(student_ids))
+    if class_id:
+        student_query = student_query.where(Student.class_id == class_id)
+    student_result = await db.execute(student_query)
+    students = student_result.scalars().all()
+    student_map = {s.id: s for s in students}
+
     # Build rankings with student names
     rankings = []
-    for rank_index, row in enumerate(rows, start=1):
-        # Fetch student name
-        student_query = select(Student).where(Student.id == row.student_id)
-        if class_id:
-            student_query = student_query.where(Student.class_id == class_id)
-        student_result = await db.execute(student_query)
-        student = student_result.scalar_one_or_none()
+    for row in rows:
+        student = student_map.get(row.student_id)
 
-        if student is None and class_id:
+        # If filtering by class_id, skip students not in that class
+        if class_id and student is None:
             continue
 
         student_name = f"{student.first_name} {student.last_name}" if student else "Unknown"
@@ -355,11 +363,11 @@ async def get_exam_rankings(
                 student_name=student_name,
                 total_marks=total,
                 average=avg,
-                rank=rank_index,
+                rank=0,
             )
         )
 
-    # Re-rank after filtering by class
+    # Assign ranks after filtering
     for idx, entry in enumerate(rankings, start=1):
         entry.rank = idx
 

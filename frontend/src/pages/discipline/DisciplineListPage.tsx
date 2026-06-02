@@ -42,7 +42,7 @@ const DisciplineListPage: React.FC = () => {
         severity: severityFilter || undefined,
         status: statusFilter || undefined,
       });
-      setCases(response.data);
+      setCases(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

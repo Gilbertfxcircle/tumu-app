@@ -254,7 +254,8 @@ async def add_slot(
                 TimetableSlot.timetable_id.in_(active_tt_ids),
                 TimetableSlot.teacher_id == data.teacher_id,
                 TimetableSlot.day_of_week == data.day_of_week,
-                TimetableSlot.start_time == data.start_time,
+                TimetableSlot.start_time < data.end_time,
+                TimetableSlot.end_time > data.start_time,
             )
         )
         teacher_result = await db.execute(teacher_conflict_query)
@@ -271,7 +272,8 @@ async def add_slot(
                 TimetableSlot.timetable_id.in_(active_tt_ids),
                 TimetableSlot.room == data.room,
                 TimetableSlot.day_of_week == data.day_of_week,
-                TimetableSlot.start_time == data.start_time,
+                TimetableSlot.start_time < data.end_time,
+                TimetableSlot.end_time > data.start_time,
             )
         )
         room_result = await db.execute(room_conflict_query)

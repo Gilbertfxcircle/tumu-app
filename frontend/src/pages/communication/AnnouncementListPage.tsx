@@ -43,7 +43,7 @@ const AnnouncementListPage: React.FC = () => {
         target_audience: audienceFilter || undefined,
         is_active: true,
       });
-      setAnnouncements(response.data);
+      setAnnouncements(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

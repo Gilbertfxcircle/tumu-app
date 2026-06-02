@@ -38,13 +38,13 @@ const ExpenseListPage: React.FC = () => {
     try {
       const response = await financeService.getExpenses({
         page,
-        limit,
+        page_size: limit,
         category: categoryFilter || undefined,
         status: statusFilter || undefined,
         date_from: dateFrom || undefined,
         date_to: dateTo || undefined,
       });
-      setExpenses(response.data);
+      setExpenses(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently
@@ -94,7 +94,7 @@ const ExpenseListPage: React.FC = () => {
       header: 'Actions',
       render: (row) => (
         <Box>
-          <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/finance/expenses/${row.id}/edit`); }}>
+          <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/expenses/${row.id}/edit`); }}>
             <EditIcon fontSize="small" />
           </IconButton>
           <IconButton size="small" color="error" onClick={(e) => { e.stopPropagation(); setDeleteTarget(row); }}>
@@ -110,12 +110,12 @@ const ExpenseListPage: React.FC = () => {
       <PageHeader
         title="Expenses"
         subtitle={`${total} expenses recorded`}
-        breadcrumbs={[{ label: 'Dashboard', path: '/' }, { label: 'Finance', path: '/finance' }, { label: 'Expenses' }]}
+        breadcrumbs={[{ label: 'Dashboard', path: '/' }, { label: 'Finance', path: '/fees' }, { label: 'Expenses' }]}
         actions={
           <Button
             variant="contained"
             startIcon={<AddIcon />}
-            onClick={() => navigate('/finance/expenses/new')}
+            onClick={() => navigate('/expenses/new')}
           >
             Record Expense
           </Button>
@@ -174,7 +174,7 @@ const ExpenseListPage: React.FC = () => {
         pagination={{ page, limit, total }}
         onPageChange={setPage}
         onRowsPerPageChange={(newLimit) => { setLimit(newLimit); setPage(1); }}
-        onRowClick={(row) => navigate(`/finance/expenses/${row.id}/edit`)}
+        onRowClick={(row) => navigate(`/expenses/${row.id}/edit`)}
       />
 
       {/* Delete Confirmation */}

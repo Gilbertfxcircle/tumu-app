@@ -38,12 +38,12 @@ const FeeStructureListPage: React.FC = () => {
     try {
       const response = await financeService.getFeeStructures({
         page,
-        limit,
+        page_size: limit,
         search: search || undefined,
         term: termFilter || undefined,
         year: yearFilter ? parseInt(yearFilter) : undefined,
       });
-      setFeeStructures(response.data);
+      setFeeStructures(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently
@@ -82,7 +82,7 @@ const FeeStructureListPage: React.FC = () => {
       header: 'Actions',
       render: (row) => (
         <Box>
-          <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/finance/fee-structures/${row.id}/edit`); }}>
+          <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/fees/${row.id}/edit`); }}>
             <EditIcon fontSize="small" />
           </IconButton>
           <IconButton size="small" color="error" onClick={(e) => { e.stopPropagation(); setDeleteTarget(row); }}>
@@ -98,12 +98,12 @@ const FeeStructureListPage: React.FC = () => {
       <PageHeader
         title="Fee Structures"
         subtitle={`${total} fee structures configured`}
-        breadcrumbs={[{ label: 'Dashboard', path: '/' }, { label: 'Finance', path: '/finance' }, { label: 'Fee Structures' }]}
+        breadcrumbs={[{ label: 'Dashboard', path: '/' }, { label: 'Finance', path: '/fees' }, { label: 'Fee Structures' }]}
         actions={
           <Button
             variant="contained"
             startIcon={<AddIcon />}
-            onClick={() => navigate('/finance/fee-structures/new')}
+            onClick={() => navigate('/fees/new')}
           >
             Add Fee Structure
           </Button>
@@ -153,7 +153,7 @@ const FeeStructureListPage: React.FC = () => {
         pagination={{ page, limit, total }}
         onPageChange={setPage}
         onRowsPerPageChange={(newLimit) => { setLimit(newLimit); setPage(1); }}
-        onRowClick={(row) => navigate(`/finance/fee-structures/${row.id}/edit`)}
+        onRowClick={(row) => navigate(`/fees/${row.id}/edit`)}
       />
 
       {/* Delete Confirmation */}

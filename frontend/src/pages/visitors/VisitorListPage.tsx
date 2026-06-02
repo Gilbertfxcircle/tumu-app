@@ -35,7 +35,7 @@ const VisitorListPage: React.FC = () => {
         status: tab === 0 ? 'active' : undefined,
       };
       const response = await visitorService.getVisitors(params);
-      setVisitors(response.data);
+      setVisitors(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

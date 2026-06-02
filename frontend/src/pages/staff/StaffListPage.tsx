@@ -40,12 +40,12 @@ const StaffListPage: React.FC = () => {
     try {
       const response = await staffService.getStaff({
         page,
-        limit,
+        page_size: limit,
         search: search || undefined,
         department: departmentFilter || undefined,
         status: statusFilter || undefined,
       });
-      setStaff(response.data);
+      setStaff(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

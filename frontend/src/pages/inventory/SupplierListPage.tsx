@@ -50,7 +50,7 @@ const SupplierListPage: React.FC = () => {
         page_size: limit,
         search: search || undefined,
       });
-      setSuppliers(response.data);
+      setSuppliers(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

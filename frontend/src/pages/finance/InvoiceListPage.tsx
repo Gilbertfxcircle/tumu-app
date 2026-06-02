@@ -34,12 +34,12 @@ const InvoiceListPage: React.FC = () => {
     try {
       const response = await financeService.getInvoices({
         page,
-        limit,
+        page_size: limit,
         student_id: studentFilter || undefined,
         status: statusFilter || undefined,
         term: termFilter || undefined,
       });
-      setInvoices(response.data);
+      setInvoices(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently
@@ -99,7 +99,7 @@ const InvoiceListPage: React.FC = () => {
       header: 'Actions',
       render: (row) => (
         <Box>
-          <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/finance/invoices/${row.id}`); }}>
+          <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/invoices/${row.id}`); }}>
             <VisibilityIcon fontSize="small" />
           </IconButton>
         </Box>
@@ -112,12 +112,12 @@ const InvoiceListPage: React.FC = () => {
       <PageHeader
         title="Invoices"
         subtitle={`${total} invoices`}
-        breadcrumbs={[{ label: 'Dashboard', path: '/' }, { label: 'Finance', path: '/finance' }, { label: 'Invoices' }]}
+        breadcrumbs={[{ label: 'Dashboard', path: '/' }, { label: 'Finance', path: '/fees' }, { label: 'Invoices' }]}
         actions={
           <Button
             variant="contained"
             startIcon={<AddIcon />}
-            onClick={() => navigate('/finance/invoices/new')}
+            onClick={() => navigate('/invoices/new')}
           >
             Create Invoice
           </Button>
@@ -162,7 +162,7 @@ const InvoiceListPage: React.FC = () => {
         pagination={{ page, limit, total }}
         onPageChange={setPage}
         onRowsPerPageChange={(newLimit) => { setLimit(newLimit); setPage(1); }}
-        onRowClick={(row) => navigate(`/finance/invoices/${row.id}`)}
+        onRowClick={(row) => navigate(`/invoices/${row.id}`)}
       />
     </Box>
   );

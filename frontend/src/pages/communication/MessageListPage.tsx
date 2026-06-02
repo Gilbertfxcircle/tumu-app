@@ -31,7 +31,7 @@ const MessageListPage: React.FC = () => {
       const response = tab === 0
         ? await communicationService.getInboxMessages(params)
         : await communicationService.getSentMessages(params);
-      setMessages(response.data);
+      setMessages(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

@@ -3,7 +3,7 @@ import type { Staff, PaginatedResponse } from '../types';
 
 export interface StaffQueryParams {
   page?: number;
-  limit?: number;
+  page_size?: number;
   search?: string;
   department?: string;
   status?: string;

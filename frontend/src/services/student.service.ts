@@ -3,7 +3,7 @@ import type { Student, PaginatedResponse } from '../types';
 
 export interface StudentQueryParams {
   page?: number;
-  limit?: number;
+  page_size?: number;
   search?: string;
   class_id?: string;
   status?: string;

@@ -88,8 +88,8 @@ const InvoiceDetailPage: React.FC = () => {
           subtitle="Loading..."
           breadcrumbs={[
             { label: 'Dashboard', path: '/' },
-            { label: 'Finance', path: '/finance' },
-            { label: 'Invoices', path: '/finance/invoices' },
+            { label: 'Finance', path: '/fees' },
+            { label: 'Invoices', path: '/invoices' },
             { label: 'Details' },
           ]}
         />
@@ -104,15 +104,15 @@ const InvoiceDetailPage: React.FC = () => {
         subtitle={`Invoice for student ${invoice.studentId}`}
         breadcrumbs={[
           { label: 'Dashboard', path: '/' },
-          { label: 'Finance', path: '/finance' },
-          { label: 'Invoices', path: '/finance/invoices' },
+          { label: 'Finance', path: '/fees' },
+          { label: 'Invoices', path: '/invoices' },
           { label: 'Details' },
         ]}
         actions={
           <Button
             variant="outlined"
             startIcon={<ArrowBackIcon />}
-            onClick={() => navigate('/finance/invoices')}
+            onClick={() => navigate('/invoices')}
           >
             Back to Invoices
           </Button>

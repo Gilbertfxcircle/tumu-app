@@ -78,7 +78,7 @@ const FeeStructureFormPage: React.FC = () => {
       } else {
         await financeService.createFeeStructure(payload);
       }
-      navigate('/finance/fee-structures');
+      navigate('/fees');
     } catch {
       // Handle error
     } finally {
@@ -93,8 +93,8 @@ const FeeStructureFormPage: React.FC = () => {
         subtitle={isEdit ? 'Update fee structure details' : 'Create a new fee structure'}
         breadcrumbs={[
           { label: 'Dashboard', path: '/' },
-          { label: 'Finance', path: '/finance' },
-          { label: 'Fee Structures', path: '/finance/fee-structures' },
+          { label: 'Finance', path: '/fees' },
+          { label: 'Fee Structures', path: '/fees' },
           { label: isEdit ? 'Edit' : 'New' },
         ]}
       />
@@ -176,7 +176,7 @@ const FeeStructureFormPage: React.FC = () => {
             </Grid>
             <Grid item xs={12}>
               <Box display="flex" gap={2} justifyContent="flex-end">
-                <Button variant="outlined" onClick={() => navigate('/finance/fee-structures')}>
+                <Button variant="outlined" onClick={() => navigate('/fees')}>
                   Cancel
                 </Button>
                 <Button

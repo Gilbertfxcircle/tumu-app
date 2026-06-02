@@ -9,7 +9,7 @@ import type {
 
 export interface FeeStructureQueryParams {
   page?: number;
-  limit?: number;
+  page_size?: number;
   search?: string;
   term?: string;
   year?: number;
@@ -18,7 +18,7 @@ export interface FeeStructureQueryParams {
 
 export interface PaymentQueryParams {
   page?: number;
-  limit?: number;
+  page_size?: number;
   student_id?: string;
   status?: string;
   payment_method?: string;
@@ -26,7 +26,7 @@ export interface PaymentQueryParams {
 
 export interface ExpenseQueryParams {
   page?: number;
-  limit?: number;
+  page_size?: number;
   category?: string;
   status?: string;
   date_from?: string;
@@ -35,7 +35,7 @@ export interface ExpenseQueryParams {
 
 export interface InvoiceQueryParams {
   page?: number;
-  limit?: number;
+  page_size?: number;
   student_id?: string;
   status?: string;
   term?: string;

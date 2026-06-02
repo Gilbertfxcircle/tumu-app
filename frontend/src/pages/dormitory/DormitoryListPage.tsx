@@ -38,7 +38,7 @@ const DormitoryListPage: React.FC = () => {
         page_size: limit,
         gender: genderFilter || undefined,
       });
-      setDormitories(response.data);
+      setDormitories(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently
@@ -94,7 +94,7 @@ const DormitoryListPage: React.FC = () => {
           <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/dormitory/${row.id}`); }}>
             <VisibilityIcon fontSize="small" />
           </IconButton>
-          <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/dormitory/${row.id}/edit`); }}>
+          <IconButton size="small" onClick={(e) => { e.stopPropagation(); navigate(`/dormitory/${row.id}`); }}>
             <EditIcon fontSize="small" />
           </IconButton>
           <IconButton size="small" color="error" onClick={(e) => { e.stopPropagation(); setDeleteTarget(row); }}>

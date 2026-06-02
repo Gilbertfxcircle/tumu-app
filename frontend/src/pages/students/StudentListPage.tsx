@@ -41,12 +41,12 @@ const StudentListPage: React.FC = () => {
     try {
       const response = await studentService.getStudents({
         page,
-        limit,
+        page_size: limit,
         search: search || undefined,
         class_id: classFilter || undefined,
         status: statusFilter || undefined,
       });
-      setStudents(response.data);
+      setStudents(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

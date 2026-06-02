@@ -33,7 +33,7 @@ const ProcurementListPage: React.FC = () => {
         page_size: limit,
         status: statusFilter || undefined,
       });
-      setProcurements(response.data);
+      setProcurements(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently

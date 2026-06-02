@@ -45,7 +45,7 @@ const BorrowingListPage: React.FC = () => {
         status: statusFilter || undefined,
         borrower_type: borrowerTypeFilter || undefined,
       });
-      setBorrowings(response.data);
+      setBorrowings(response.items);
       setTotal(response.total);
     } catch {
       // Handle error silently
