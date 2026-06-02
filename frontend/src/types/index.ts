@@ -443,3 +443,125 @@ export interface DormitoryOccupancyStat {
   totalOccupied: number;
   occupancyPercentage: number;
 }
+
+export interface Vehicle {
+  id: string;
+  schoolId: string;
+  registration: string;
+  makeModel: string | null;
+  capacity: number | null;
+  driverName: string | null;
+  driverPhone: string | null;
+  insuranceExpiry: string | null;
+  status: string;
+}
+
+export interface TransportRoute {
+  id: string;
+  schoolId: string;
+  name: string;
+  description: string | null;
+  vehicleId: string | null;
+  departureTime: string | null;
+  returnTime: string | null;
+  feePerTerm: number | null;
+  stops: RouteStop[];
+}
+
+export interface RouteStop {
+  id: string;
+  routeId: string;
+  stopName: string;
+  stopOrder: number;
+  pickupTime: string | null;
+}
+
+export interface StudentTransport {
+  id: string;
+  studentId: string;
+  routeId: string;
+  stopId: string | null;
+  term: string | null;
+  year: number | null;
+}
+
+export interface ClinicVisit {
+  id: string;
+  schoolId: string;
+  patientId: string;
+  patientType: string;
+  complaint: string | null;
+  diagnosis: string | null;
+  treatment: string | null;
+  prescribedMedication: string | null;
+  visitDate: string;
+  attendedBy: string | null;
+  followUpDate: string | null;
+  status: string;
+}
+
+export interface MedicalRecord {
+  id: string;
+  schoolId: string;
+  studentId: string;
+  bloodType: string | null;
+  allergies: string | null;
+  chronicConditions: string | null;
+  vaccinations: Record<string, unknown> | null;
+  emergencyContact: string | null;
+  insuranceProvider: string | null;
+  insuranceNumber: string | null;
+}
+
+export interface Supplier {
+  id: string;
+  schoolId: string;
+  name: string;
+  contactPerson: string | null;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  category: string | null;
+}
+
+export interface InventoryItem {
+  id: string;
+  schoolId: string;
+  name: string;
+  category: string | null;
+  quantity: number;
+  unit: string | null;
+  unitCost: number | null;
+  reorderLevel: number | null;
+  location: string | null;
+  supplierId: string | null;
+  lastRestocked: string | null;
+}
+
+export interface ProcurementRecord {
+  id: string;
+  schoolId: string;
+  itemId: string;
+  quantity: number;
+  unitCost: number;
+  totalCost: number;
+  requestedBy: string | null;
+  approvedBy: string | null;
+  status: string;
+  deliveryDate: string | null;
+}
+
+export interface Visitor {
+  id: string;
+  schoolId: string;
+  name: string;
+  phone: string | null;
+  purpose: string | null;
+  whomToSee: string | null;
+  idNumber: string | null;
+  vehicleRegistration: string | null;
+  checkIn: string | null;
+  checkOut: string | null;
+  badgeNumber: string | null;
+  approvedBy: string | null;
+}
