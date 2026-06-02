@@ -1,13 +1,27 @@
 {
   "name": "delta-plax-scholargrid",
   "version": "1.0.0",
-  "description": "DELTA PLAX SCHOLARGRID™",
-  "main": "index.js",
+  "description": "Delta Plax ScholarGrid™ - Education Operating System by Delta Plax Technologies",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js"
+    "dev": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspace=frontend",
+    "preview": "npm run preview --workspace=frontend",
+    "lint": "npm run lint --workspace=frontend",
+    "backend:dev": "cd backend && uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "docker:up": "docker-compose -f docker/docker-compose.yml up --build",
+    "docker:down": "docker-compose -f docker/docker-compose.yml down"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "keywords": [
+    "education",
+    "school-management",
+    "erp",
+    "pwa",
+    "scholargrid"
+  ],
+  "author": "Delta Plax Technologies (Tumusiime Gilbert)",
+  "license": "PROPRIETARY"
 }
