@@ -32,6 +32,10 @@ const authService = {
     await api.post('/auth/logout');
     localStorage.removeItem('scholargrid-token');
     localStorage.removeItem('scholargrid-refresh-token');
+    // Clear all service worker caches to prevent data leakage on shared devices
+    if ('caches' in window) {
+      caches.keys().then((names) => names.forEach((name) => caches.delete(name)));
+    }
   },
 
   async refreshToken(token: string): Promise<LoginResponse> {

@@ -13,6 +13,29 @@ from app.models.audit import AuditLog
 MUTATING_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 
 
+def _extract_user_from_token(request: Request):
+    """Extract user_id and school_id from JWT in Authorization header.
+
+    Returns (user_id, school_id) tuple. Both may be None if no valid token.
+    """
+    user_id = None
+    school_id = None
+
+    auth_header = request.headers.get("authorization", "")
+    if auth_header.startswith("Bearer "):
+        token = auth_header[7:]
+        try:
+            from app.auth.jwt import decode_token
+            payload = decode_token(token)
+            if payload:
+                user_id = payload.get("sub")
+                school_id = payload.get("school_id")
+        except Exception:
+            pass
+
+    return user_id, school_id
+
+
 class AuditMiddleware(BaseHTTPMiddleware):
     """Middleware that logs POST, PUT, PATCH, DELETE requests to AuditLog."""
 
@@ -21,9 +44,8 @@ class AuditMiddleware(BaseHTTPMiddleware):
 
         if request.method in MUTATING_METHODS:
             try:
-                # Extract user info from request state if available
-                user_id = getattr(request.state, "user_id", None)
-                school_id = getattr(request.state, "school_id", None)
+                # Extract user info from JWT token in Authorization header
+                user_id, school_id = _extract_user_from_token(request)
 
                 ip_address = request.client.host if request.client else None
                 user_agent = request.headers.get("user-agent", "")

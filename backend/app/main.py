@@ -1,5 +1,6 @@
 """Delta Plax ScholarGrid - FastAPI Application Entry Point."""
 
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -11,10 +12,27 @@ from app.middleware.audit import AuditMiddleware
 from app.middleware.security import SecurityMiddleware
 from app.routes import auth, installation, students, staff, attendance, schools, backup, dashboard
 
+logger = logging.getLogger(__name__)
+
+_JWT_DEFAULT_SECRET = "change-this-to-a-secure-secret-key-in-production"
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan handler - initialize DB on startup."""
+    # Validate JWT secret at startup
+    if settings.JWT_SECRET_KEY == _JWT_DEFAULT_SECRET:
+        if not settings.DEBUG:
+            raise RuntimeError(
+                "JWT_SECRET_KEY is set to the default placeholder. "
+                "Set a secure JWT_SECRET_KEY environment variable for production."
+            )
+        else:
+            logger.warning(
+                "JWT_SECRET_KEY is using the default placeholder. "
+                "This is acceptable in DEBUG mode but must be changed for production."
+            )
+
     await init_db()
     yield
 
@@ -26,11 +44,15 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS middleware
+# CORS middleware - disable credentials if wildcard origin is configured
+allow_credentials = True
+if "*" in settings.CORS_ORIGINS:
+    allow_credentials = False
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
-    allow_credentials=True,
+    allow_credentials=allow_credentials,
     allow_methods=["*"],
     allow_headers=["*"],
 )

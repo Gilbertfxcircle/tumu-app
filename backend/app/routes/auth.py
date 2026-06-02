@@ -1,11 +1,12 @@
 """Authentication routes."""
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.auth.dependencies import get_current_active_user
 from app.auth.jwt import create_access_token, create_refresh_token, verify_token
@@ -14,16 +15,63 @@ from app.config import settings
 from app.database import get_db
 from app.models.device import DeviceSession
 from app.models.user import User
+from app.models.role import Role
 from app.schemas.auth import (
     ChangePasswordRequest,
     LoginRequest,
     OTPVerifyRequest,
     PasswordResetRequest,
     RefreshTokenRequest,
+    ResetPasswordRequest,
     TokenResponse,
 )
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
+
+
+@router.get("/me")
+async def get_current_user_profile(
+    current_user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Get the current authenticated user's profile."""
+    # Fetch user with role and permissions eagerly loaded
+    result = await db.execute(
+        select(User).options(selectinload(User.role)).where(User.id == current_user.id)
+    )
+    user = result.scalar_one_or_none()
+
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found",
+        )
+
+    # Build role data with permissions
+    role_data = None
+    if user.role:
+        role_data = {
+            "id": user.role.id,
+            "name": user.role.name,
+            "display_name": user.role.display_name,
+            "permissions": [
+                {"id": p.id, "name": p.name, "module": p.module}
+                for p in user.role.permissions
+            ],
+        }
+
+    return {
+        "id": user.id,
+        "email": user.email,
+        "username": user.username,
+        "firstName": user.first_name,
+        "lastName": user.last_name,
+        "phone": user.phone,
+        "role": role_data,
+        "schoolId": user.school_id,
+        "isActive": user.is_active,
+        "lastLogin": user.last_login.isoformat() if user.last_login else None,
+    }
 
 
 @router.post("/login", response_model=TokenResponse)
@@ -158,7 +206,7 @@ async def forgot_password(
     if user:
         otp = generate_otp()
         user.password_reset_token = otp
-        user.password_reset_expires = datetime.now(timezone.utc)
+        user.password_reset_expires = datetime.now(timezone.utc) + timedelta(minutes=15)
         await db.flush()
 
     # Always return success to prevent email enumeration
@@ -180,15 +228,22 @@ async def verify_otp(
             detail="Invalid OTP",
         )
 
+    # Check OTP expiration
+    if not user.password_reset_expires or user.password_reset_expires < datetime.now(timezone.utc):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="OTP has expired. Please request a new one.",
+        )
+
     return {"message": "OTP verified successfully", "valid": True}
 
 
 @router.post("/reset-password")
 async def reset_password(
-    data: OTPVerifyRequest,
+    data: ResetPasswordRequest,
     db: AsyncSession = Depends(get_db),
 ):
-    """Reset password after OTP verification (OTP used as temporary auth)."""
+    """Reset password after OTP verification."""
     result = await db.execute(select(User).where(User.email == data.email))
     user = result.scalar_one_or_none()
 
@@ -198,8 +253,15 @@ async def reset_password(
             detail="Invalid reset request",
         )
 
-    # In production, the new password would come from a separate field
-    # Here we just verify the OTP matches
+    # Check OTP expiration
+    if not user.password_reset_expires or user.password_reset_expires < datetime.now(timezone.utc):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="OTP has expired. Please request a new one.",
+        )
+
+    # Set the new password
+    user.password_hash = hash_password(data.new_password)
     user.password_reset_token = None
     user.password_reset_expires = None
     await db.flush()

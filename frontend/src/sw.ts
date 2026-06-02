@@ -33,44 +33,32 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch event: cache-first for static assets, network-first for API
+// Fetch event: cache-first for static assets, never cache API responses
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Network-first for API calls
+  // Never cache API calls - they contain auth-gated data
   if (url.pathname.startsWith('/api/')) {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          // Clone response and cache it
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(request, responseClone);
-          });
-          return response;
-        })
-        .catch(() => {
-          // Fall back to cache if offline
-          return caches.match(request).then((cached) => {
-            return cached || new Response(
-              JSON.stringify({ message: 'You are offline. Please check your network connection.' }),
-              { status: 503, headers: { 'Content-Type': 'application/json' } }
-            );
-          });
-        })
+      fetch(request).catch(() => {
+        return new Response(
+          JSON.stringify({ message: 'You are offline. Please check your network connection.' }),
+          { status: 503, headers: { 'Content-Type': 'application/json' } }
+        );
+      })
     );
     return;
   }
 
-  // Cache-first for static assets
+  // Cache-first for static assets (JS, CSS, images, fonts)
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
 
       return fetch(request)
         .then((response) => {
-          // Only cache successful responses
+          // Only cache successful responses for static assets
           if (!response || response.status !== 200 || response.type !== 'basic') {
             return response;
           }

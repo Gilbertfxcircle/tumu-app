@@ -39,6 +39,14 @@ class OTPVerifyRequest(BaseModel):
     otp: str
 
 
+class ResetPasswordRequest(BaseModel):
+    model_config = ConfigDict(strict=False)
+
+    email: EmailStr
+    otp: str
+    new_password: str
+
+
 class ChangePasswordRequest(BaseModel):
     model_config = ConfigDict(strict=False)
 

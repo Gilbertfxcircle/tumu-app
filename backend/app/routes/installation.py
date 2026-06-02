@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select, func
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
@@ -41,8 +42,8 @@ async def install(
 
     if school_count > 0:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="System is already installed",
+            status_code=status.HTTP_409_CONFLICT,
+            detail="System already installed",
         )
 
     service = InstallationService(db)
@@ -52,6 +53,12 @@ async def install(
             success=True,
             message="Installation completed successfully",
             school_id=school_id,
+        )
+    except IntegrityError:
+        # Race condition: another request completed installation concurrently
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="System already installed",
         )
     except Exception as e:
         raise HTTPException(

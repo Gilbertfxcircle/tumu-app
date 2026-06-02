@@ -11,6 +11,23 @@ from starlette.responses import JSONResponse, Response
 from app.config import settings
 
 
+def _get_client_ip(request: Request) -> str:
+    """Extract client IP from X-Forwarded-For header or fallback to request.client.host.
+
+    Takes the first IP from X-Forwarded-For if present, which represents the
+    original client IP in standard proxy configurations.
+
+    NOTE: For production with multiple workers behind a load balancer,
+    this in-memory rate limiting should be replaced with Redis-backed
+    rate limiting to share state across workers.
+    """
+    forwarded_for = request.headers.get("x-forwarded-for")
+    if forwarded_for:
+        # X-Forwarded-For format: "client, proxy1, proxy2" - take the first IP
+        return forwarded_for.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
 class SecurityMiddleware(BaseHTTPMiddleware):
     """Rate limiting for login attempts and account lockout tracking."""
 
@@ -24,7 +41,7 @@ class SecurityMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: RequestResponseCall) -> Response:
         # Only apply rate limiting to login endpoint
         if request.url.path.endswith("/login") and request.method == "POST":
-            client_ip = request.client.host if request.client else "unknown"
+            client_ip = _get_client_ip(request)
 
             count, first_time = self._failed_attempts[client_ip]
             lockout_seconds = settings.LOCKOUT_DURATION_MINUTES * 60
@@ -48,7 +65,7 @@ class SecurityMiddleware(BaseHTTPMiddleware):
 
         # Track failed login attempts
         if request.url.path.endswith("/login") and request.method == "POST":
-            client_ip = request.client.host if request.client else "unknown"
+            client_ip = _get_client_ip(request)
             if response.status_code == 401:
                 count, first_time = self._failed_attempts[client_ip]
                 if count == 0:
