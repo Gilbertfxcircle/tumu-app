@@ -1,0 +1,170 @@
+export interface User {
+  id: string;
+  email: string;
+  username: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  role: Role;
+  isActive: boolean;
+  lastLogin: string;
+}
+
+export interface Role {
+  id: string;
+  name: string;
+  displayName: string;
+  permissions: string[];
+}
+
+export interface School {
+  id: string;
+  name: string;
+  motto: string;
+  logoUrl: string;
+  address: string;
+  email: string;
+  phone: string;
+  registrationNumber: string;
+  academicYearStart: string;
+  academicYearEnd: string;
+}
+
+export interface Student {
+  id: string;
+  admissionNumber: string;
+  firstName: string;
+  lastName: string;
+  dob: string;
+  gender: string;
+  nationality: string;
+  religion: string;
+  classId: string;
+  className: string;
+  streamId: string;
+  streamName: string;
+  parentId: string;
+  photoUrl: string;
+  enrollmentDate: string;
+  status: string;
+}
+
+export interface Staff {
+  id: string;
+  employeeNumber: string;
+  firstName: string;
+  lastName: string;
+  department: string;
+  designation: string;
+  qualification: string;
+  dateJoined: string;
+  status: string;
+  contractType: string;
+}
+
+export interface Attendance {
+  id: string;
+  studentId: string;
+  classId: string;
+  date: string;
+  status: 'present' | 'absent' | 'late' | 'excused';
+  remarks: string;
+}
+
+export interface AcademicStatsData {
+  totalStudents: number;
+  todayAttendance: number;
+  averagePassRate: number;
+  activeClasses: number;
+}
+
+export interface FinanceOverviewData {
+  totalRevenue: number;
+  outstandingFees: number;
+  monthlyExpenses: number;
+  collectionRate: number;
+}
+
+export interface StaffStatusData {
+  totalStaff: number;
+  presentToday: number;
+  onLeave: number;
+  openPositions: number;
+}
+
+export interface LibraryStatsData {
+  totalBooks: number;
+  borrowedBooks: number;
+  overdueBooks: number;
+  membersActive: number;
+}
+
+export interface DashboardStats {
+  academicStats: AcademicStatsData;
+  financeOverview: FinanceOverviewData;
+  staffStatus: StaffStatusData;
+  libraryStats: LibraryStatsData;
+  clinicAlerts: number;
+  disciplineCases: number;
+  transportStatus: number;
+  visitorCount: number;
+  securityAlerts: number;
+  upcomingEvents: number;
+}
+
+export interface PaginatedResponse<T> {
+  data: T[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export interface ApiError {
+  message: string;
+  detail?: string;
+  statusCode: number;
+}
+
+export interface InstallationData {
+  schoolInfo: {
+    name: string;
+    motto: string;
+    address: string;
+    email: string;
+    phone: string;
+    registrationNumber: string;
+    logo?: File | null;
+  };
+  academicConfig: {
+    academicYearStart: string;
+    academicYearEnd: string;
+    numberOfTerms: number;
+    gradingSystem: string;
+  };
+  adminAccounts: AdminAccountEntry[];
+}
+
+export interface AdminAccountEntry {
+  role: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  password: string;
+}
+
+export interface NavigationItem {
+  id: string;
+  label: string;
+  path: string;
+  icon: string;
+  permission?: string;
+  children?: NavigationItem[];
+}
+
+export interface NavigationCategory {
+  id: string;
+  label: string;
+  items: NavigationItem[];
+}
