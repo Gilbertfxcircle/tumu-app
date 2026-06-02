@@ -269,3 +269,37 @@ export interface RankingResponse {
   classId: string;
   rankings: RankingEntry[];
 }
+
+export interface Book {
+  id: string;
+  schoolId: string;
+  title: string;
+  author: string;
+  isbn: string;
+  category: string;
+  publisher: string;
+  yearPublished: number;
+  totalCopies: number;
+  availableCopies: number;
+}
+
+export interface Borrowing {
+  id: string;
+  schoolId: string;
+  bookId: string;
+  borrowerId: string;
+  borrowerType: string;
+  borrowDate: string;
+  dueDate: string;
+  returnDate: string | null;
+  status: string;
+  fineAmount: number | null;
+}
+
+export interface LibraryStats {
+  totalBooks: number;
+  totalCopies: number;
+  availableCopies: number;
+  borrowedCount: number;
+  overdueCount: number;
+}
